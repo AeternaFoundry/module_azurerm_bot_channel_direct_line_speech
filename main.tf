@@ -14,5 +14,15 @@ resource "azurerm_bot_channel_direct_line_speech" "bot_channel_direct_line_speec
   cognitive_service_location   = each.value.cognitive_service_location
   custom_speech_model_id       = each.value.custom_speech_model_id
   custom_voice_deployment_id   = each.value.custom_voice_deployment_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

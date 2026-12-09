@@ -8,11 +8,16 @@ Required:
 Optional:
     - cognitive_account_id
     - cognitive_service_access_key
-    - cognitive_service_access_key_key_vault_id (alternative to cognitive_service_access_key - read from Key Vault instead)
-    - cognitive_service_access_key_key_vault_secret_name (alternative to cognitive_service_access_key - read from Key Vault instead)
+    - cognitive_service_access_key_key_vault_id (with cognitive_service_access_key_key_vault_secret_name, reads cognitive_service_access_key from Key Vault instead)
+    - cognitive_service_access_key_key_vault_secret_name (with cognitive_service_access_key_key_vault_id, reads cognitive_service_access_key from Key Vault instead)
     - cognitive_service_location
     - custom_speech_model_id
     - custom_voice_deployment_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -26,6 +31,12 @@ EOT
     cognitive_service_location                         = optional(string)
     custom_speech_model_id                             = optional(string)
     custom_voice_deployment_id                         = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
