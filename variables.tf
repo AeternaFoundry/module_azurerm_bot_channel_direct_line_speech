@@ -41,6 +41,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.bot_channel_direct_line_speeches : (
+        (v.cognitive_service_access_key_key_vault_id == null) == (v.cognitive_service_access_key_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both cognitive_service_access_key_key_vault_id and cognitive_service_access_key_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.bot_channel_direct_line_speeches : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -73,6 +81,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.bot_channel_direct_line_speeches : (
+        length(trimspace(v.location)) > 0
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.bot_channel_direct_line_speeches : (
         (length(v.bot_name) >= 4 && length(v.bot_name) <= 42) && (can(regex("^[a-zA-Z0-9][a-zA-Z0-9_-]*$", v.bot_name)))
       )
     ])
@@ -85,6 +101,22 @@ EOT
       )
     ])
     error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.bot_channel_direct_line_speeches : (
+        v.cognitive_service_location == null || (length(trimspace(v.cognitive_service_location)) > 0)
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.bot_channel_direct_line_speeches : (
+        v.cognitive_account_id == null || (can(regex("^(/[^/]+/[^/]+)+$", v.cognitive_account_id)))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
   }
   validation {
     condition = alltrue([
@@ -102,6 +134,5 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
